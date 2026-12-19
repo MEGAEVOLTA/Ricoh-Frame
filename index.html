@@ -5,7 +5,10 @@
 *{box-sizing:border-box}body{margin:0;background:#17181a;color:#f5f6fa;font:14px Arial,Tahoma,sans-serif;--blue:#91baff}button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:0;min-height:44px}button:active{opacity:.7}header,nav,#frames,#colors{display:flex;align-items:center;justify-content:space-between}header{padding:0 5%;height:70px;border-bottom:1px solid #ffffff15;background:#101113}b{font:italic 1000 27px Arial;letter-spacing:-2px}b i{color:var(--blue)}header span{font-size:15px;font-weight:bold;margin-left:11px;letter-spacing:-.4px}#save{background:var(--blue);color:#101922;padding:0 16px;border-radius:25px;font-weight:bold;min-height:39px}svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linejoin:round;stroke-linecap:round}
 main{max-width:1060px;margin:auto;display:grid;grid-template-columns:1fr 390px;align-items:center;min-height:calc(100svh - 70px);gap:45px;padding:24px}article{width:min(100%,58svh);margin:auto}#preview{display:block;width:100%;box-shadow:0 10px 32px #0005}aside{background:#222427;border:1px solid #ffffff10;border-radius:18px;padding:24px}nav{margin:0 0 20px;border-bottom:1px solid #ffffff19}nav button{flex:1;color:#aaafb9;border-bottom:2px solid transparent}nav .on{border-color:var(--blue)}.on{color:var(--blue)}#frames button{flex-direction:column;font-size:12px;width:22%;gap:11px}#frames canvas{display:block;width:93%;outline:2px solid transparent;outline-offset:3px}.on canvas{outline-color:var(--blue)!important}[hidden]{display:none!important}label{display:block;color:#bbc1ca;font-size:13px}input[type=text]{display:block;width:100%;background:#141518;border:1px solid #41444b;border-radius:8px;padding:10px;font-size:16px;margin:5px 0 10px;color:white}#colors{flex-wrap:wrap;gap:10px;margin:15px 0}#colors button,input[type=color]{border-radius:50%;width:38px;height:38px;min-height:0;border:1px solid #ffffff33;cursor:pointer}#colors .on{outline:2px solid var(--blue);outline-offset:3px}input[type=color]{padding:0;overflow:hidden}input::-webkit-color-swatch-wrapper{padding:0}input::-webkit-color-swatch{border:0}p{color:#acb2bb;font-size:13px;margin:16px 0 0}section{min-height:145px}
 @media(max-width:780px){header{height:60px}main{display:block;padding:0;min-height:0}article{width:min(90vw,max(210px,calc((100svh - 323px)*.75)));padding:18px 0}aside{border-radius:20px 20px 0 0;padding:16px max(6vw,calc(50vw - 190px)) max(22px,env(safe-area-inset-bottom))}nav{margin:0 0 17px}nav button{font-size:13px;gap:5px}nav button:last-child{flex:1.4}#frames canvas{max-width:71px}section{min-height:124px}}
-#frames{flex-wrap:wrap;row-gap:18px;justify-content:flex-start;column-gap:4%}
+aside{min-width:0}
+#frames{flex-wrap:nowrap;justify-content:flex-start;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:6px 5px 9px;min-height:0;scrollbar-width:thin;scrollbar-color:#626975 transparent}
+#frames button{flex:0 0 clamp(68px,21%,78px);scroll-snap-align:center;white-space:nowrap}
+@media(pointer:coarse){#frames{scrollbar-width:none}#frames::-webkit-scrollbar{display:none}}
 #frames button{min-width:0}
 #frames canvas{min-width:0}
 .inks{display:flex;align-items:center;gap:6px;margin:10px 0 16px;font-size:13px;flex-wrap:wrap}
@@ -20,16 +23,33 @@ header{gap:8px;white-space:nowrap}
 @media(max-width:480px){header{padding:0 12px}header span{font-size:13px;margin-left:7px}#pick,#save{padding:0 10px;gap:5px;font-size:13px}}
 @media(max-width:399px){header span{display:none}}
 @media(max-width:390px){#titleInk span{width:100%}}
+@media(max-width:390px){#frames button{font-size:11px}}
+#titleInk:has(button[data-color="#e7a45f"]:not([hidden])) span{width:100%}
+
+nav button:last-child{flex:1}nav button:nth-child(3){flex:1.55}
+@media(max-width:450px){nav button{flex-direction:column;gap:3px;font-size:12px;padding:6px 0}}
+#exif{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+#exif label,.toolrow{display:flex;align-items:center;gap:6px}
+input[type=checkbox]{accent-color:var(--blue);width:18px;height:18px;margin:4px 0}
+#exif input:disabled{opacity:.45}
+.toolrow{justify-content:space-between;margin-bottom:10px}
+.toolrow label{display:flex;align-items:center;gap:5px}.toolrow button{background:#353940;border-radius:12px;padding:0 13px}
+#adjust>label{display:grid;grid-template-columns:110px 1fr 40px;align-items:center;gap:6px;height:44px}
+#adjust input[type=range]{width:100%;accent-color:var(--blue);margin:0;height:36px}
+#adjust span{text-align:right;font-variant-numeric:tabular-nums}
 </style>
 <header><div><b>GR<i>.</i></b><span>Frame Studio</span></div><button id="pick"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 19 6-6 3 3 4-5 4 5"/></svg>Upload</button><button id="save" title="JPG · 3:4 · 3600 × 4800"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download</button></header>
 <main><article><canvas id="preview" width="1080" height="1440"></canvas>
 <input hidden id="file" type="file" accept="image/*"></article>
 <aside>
-<nav><button class="on"><svg viewBox="0 0 24 24"><path d="M4 2h16v20H4zM8 6h8v10H8z"/></svg>Frames</button><button><svg viewBox="0 0 24 24"><path d="M5 8V5h14v3M12 5v14m-4 0h8"/></svg>Text</button><button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>Background</button></nav>
+<nav><button class="on"><svg viewBox="0 0 24 24"><path d="M4 2h16v20H4zM8 6h8v10H8z"/></svg>Frames</button><button><svg viewBox="0 0 24 24"><path d="M5 8V5h14v3M12 5v14m-4 0h8"/></svg>Text</button><button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>Background</button><button><svg viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>Adjust</button></nav>
 <section id="frames"></section>
-<section hidden><label>Photo title<input type="text" maxlength="60" value="Tokyo · Sumida" placeholder="Photo title"></label><div class="inks" id="titleInk"><span>Title Color</span></div><label>Camera<input type="text" maxlength="70" value="RICOH GR IIIx Urban Edition"></label><label>Photo details<input type="text" maxlength="85" value="40mm   |   f/5.6   |   1/250s   |   ISO 400"></label><div class="inks" id="textInk"><span>Text color</span></div><p>Leave a field blank to hide it.</p></section>
+<section hidden><label>Photo title<input type="text" maxlength="60" value="Tokyo · Sumida" placeholder="Photo title"></label><div class="inks" id="titleInk"><span>Title Color</span></div><label hidden>Location<input id="locationText" type="text" maxlength="60" placeholder="City, Country"></label><label>Camera<input type="text" maxlength="70" value="RICOH GR IIIx Urban Edition"></label><div id="infoTools"><div id="exif"><div><label><input type="checkbox" checked>Focal length</label><input type="text" maxlength="16" aria-label="Focal length" value="40mm"></div><div><label><input type="checkbox" checked>Aperture</label><input type="text" maxlength="16" aria-label="Aperture" value="f/5.6"></div><div><label><input type="checkbox" checked>Shutter</label><input type="text" maxlength="16" aria-label="Shutter" value="1/250s"></div><div><label><input type="checkbox" checked>ISO</label><input type="text" maxlength="16" aria-label="ISO" value="ISO 400"></div></div><label>Film simulation<input id="film" type="text" list="recipes" maxlength="35" placeholder="Select or type a name"></label><datalist id="recipes"><option>Negative Film</option><option>Positive Film</option><option>Standard</option><option>Vivid</option><option>Bleach Bypass</option><option>Retro</option><option>Monotone</option><option>Hard Monotone</option><option>Hi-Contrast B&W</option></datalist></div><label>Extra text<input type="text" maxlength="60"></label><div class="inks" id="textInk"><span>Text color</span></div><p>Leave a field blank to hide it.</p></section>
 <section hidden><div id="colors"></div><label>Custom color　<input type="color" value="#ffffff" id="custom">　<output>#FFFFFF</output></label></section>
-</aside></main>
+<section hidden id="adjust"><div class="toolrow"><button id="turn"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 7M20 4v7h-7"/></svg>Rotate 90°</button><label><input id="snap" type="checkbox" checked>Snap to center</label></div>
+<label>Frame thickness<input id="margin" type="range" min="0" max="100" value="0"><span>0%</span></label>
+<label>Paper texture<input id="paper" type="range" min="0" max="100" value="0"><span>0%</span></label>
+<label>Film grain<input id="grain" type="range" min="0" max="100" value="0"><span>0%</span></label></section></aside></main>
 <script>/* exifr 7.1.3
 MIT License
 
@@ -56,44 +76,62 @@ SOFTWARE.*/
 
 </script>
 <script>
-const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],fields=all('input[type=text]'),main=$('#preview'),file=$('#file'),custom=$('#custom')
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],fields=all('section > label > input[type=text]:not(#locationText)'),main=$('#preview'),file=$('#file'),custom=$('#custom')
 let pic=new Image(),demo=true,index=5,palette=[]
-const thumbs=['Classic','Center','Palette','Band','Logo','Signature','Border'].map((name,i)=>{
+const thumbs=['Classic','Center','Palette','Band','Logo','Signature','Border','Film Edge','Monograph'].map((name,i)=>{
  const btn=document.createElement('button')
  btn.innerHTML='<canvas width="225" height="300"></canvas>'+name
- btn.onclick=()=>{index=i;render()}
+ btn.onclick=()=>{index=i;render();revealFrame(true)}
  $('#frames').append(btn)
  return btn.firstChild
 })
+function revealFrame(animate=false){
+ const strip=$('#frames'),btn=thumbs[index].parentNode
+ const offset=btn.getBoundingClientRect().left-strip.getBoundingClientRect().left
+ strip.scrollBy({left:offset+(btn.offsetWidth-strip.clientWidth)/2,behavior:animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant'})
+}
+requestAnimationFrame(()=>revealFrame())
+window.addEventListener('resize',()=>{if(!$('#frames').hidden)revealFrame()})
 all('nav button').forEach((b,i)=>b.onclick=()=>{
  all('section').forEach((s,j)=>s.hidden=i!==j)
  all('nav button').forEach(x=>x.classList.toggle('on',x===b))
+ if(i===0)revealFrame()
 })
 for(const color of ['#ffffff','#efe7d8','#c1cbbf','#a3b6c7','#47484b','#111111']){
  const b=document.createElement('button')
- b.style.background=color;b.title=color;b.onclick=()=>{custom.value=color;render()}
+ b.style.background=color;b.title=color;b.onclick=()=>{custom.value=color;custom.oninput()}
  $('#colors').append(b)
 }
 let titleEdited=false
 fields[0].addEventListener('input',()=>titleEdited=true)
-let textInk=null,titleInk="#cc0025"
+const styles=[
+ {bg:'#ffffff',title:'#cc0025'},
+ {bg:'#121210',title:'#e7a45f'},
+ {bg:'#181817',title:'#ffffff'}
+]
+const styleFor=n=>styles[n<7?0:n-6]
+const locationText=$('#locationText')
+locationText.oninput=()=>render()
+
 for(const group of ["titleInk","textInk"]){
-for(const [name,color] of [['White','#ffffff'],['Black','#000000'],['Red','#cc0025']]){
- if(group==='textInk'&&name==='Red')continue
+for(const [name,color] of [['White','#ffffff'],['Black','#000000'],['Red','#cc0025'],['Amber','#e7a45f']]){
+ if(group==='textInk'&&(name==='Red'||name==='Amber'))continue
  const button=document.createElement('button')
  button.textContent=name
  button.style.setProperty('--swatch',color)
  button.dataset.color=color
- button.onclick=()=>{if(group==="titleInk")titleInk=color;else textInk=color;render()}
+ button.onclick=()=>{styleFor(index)[group==="titleInk"?"title":"ink"]=color;render()}
  $('#'+group).append(button)
 }
 }
-function inks(){
- const [r,g,b]=custom.value.slice(1).match(/../g).map(x=>parseInt(x,16))
+function inks(n=index){
+ const style=styleFor(n)
+ const [r,g,b]=style.bg.slice(1).match(/../g).map(x=>parseInt(x,16))
  const dark=r*3+g*6+b<1450,auto=dark?'#ffffff':'#000000'
- return {dark,ink:textInk||auto,title:titleInk}
+ return {dark,ink:style.ink||auto,title:style.title}
 }
-fields.concat(custom).forEach(x=>x.oninput=render)
+custom.oninput=()=>{styleFor(index).bg=custom.value;render()}
+fields.forEach(x=>x.oninput=render)
 function source(){return demo?[569,202,300,451]:[0,0,pic.naturalWidth,pic.naturalHeight]}
 function sample(){
  const c=document.createElement('canvas').getContext('2d')
@@ -107,21 +145,80 @@ function sample(){
 }
 // RICOH wordmark in local vector coordinates, 230 × 54
 const mark=new Path2D('M0 2H23C49 2 50 25 33 31L48 52H32L15 27H21C35 27 35 11 22 11H13V52H0Z M53 2H66V52H53Z M115 4V15C79 -2 78 56 115 39V50C60 71 59 -17 115 4Z M148 0C186 0 186 54 148 54C110 54 110 0 148 0Z M148 10C128 10 128 44 148 44C168 44 168 10 148 10Z M182 2H195V22H217V2H230V52H217V32H195V52H182Z')
-const initial=()=>({x:0,y:0,z:1})
+const initial=()=>({x:0,y:0,z:1,margin:0})
+const parts=all('#exif input[type=text]'),checks=all('#exif input[type=checkbox]')
+function details(){
+ return [$('#film').value,...parts.map((p,i)=>checks[i].checked?p.value:''),fields[2].value].map(v=>v.trim()).filter(Boolean).join('   |   ')
+}
+checks.forEach((b,i)=>b.onchange=()=>{parts[i].disabled=!b.checked;render()})
+parts.concat($('#film')).forEach(p=>p.oninput=render)
+let rotation=0
+$('#turn').onclick=()=>{
+ rotation=(rotation+1)%4
+ for(const v of views)Object.assign(v,{x:0,y:0,z:1})
+ render()
+}
+for(const el of all('#adjust input[type=range]'))el.oninput=()=>{
+ if(el.id==='margin')views[index].margin=+el.value
+ el.nextElementSibling.textContent=el.value+'%'
+ render()
+}
+function noiseTile(paper){
+ const tile=document.createElement('canvas');tile.width=tile.height=384
+ const c=tile.getContext('2d'),pixels=c.createImageData(384,384)
+ let seed=paper?127:53
+ function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+ for(let i=0;i<pixels.data.length;i+=4){
+   pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=random()>.5?255:0
+   pixels.data[i+3]=random()*110
+ }
+ c.putImageData(pixels,0,0)
+ if(paper)for(let i=0;i<9000;i++){
+   c.fillStyle=random()>.5?'#ffffff32':'#00000030'
+   c.fillRect(random()*384,random()*384,random()*7,1)
+ }
+ return tile
+}
+const textures={}
+function texture(ctx,id,x,y,w,h){
+ const amount=+$('#'+id).value
+ if(!amount)return
+ const paper=id==='paper',scale=paper?1.75:1.4
+ ctx.save()
+ ctx.translate(x,y);ctx.scale(scale,scale)
+ ctx.globalAlpha=amount*(paper ? .0028 : .005)
+ ctx.fillStyle=ctx.createPattern(textures[id]??=noiseTile(paper),'repeat')
+ ctx.fillRect(0,0,w/scale,h/scale)
+ ctx.restore()
+}
 const views=thumbs.map(initial),points=new Map()
 let box,frameRequest=0
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
 function place(ctx,n,left,top,width,height,baseW,baseH){
  const v=views[n],cx=left+width/2,cy=top+height/2
- const w=baseW*v.z,h=baseH*v.z
+ const factor=1-v.margin*.0035
+ left+=width*(1-factor)/2;top+=height*(1-factor)/2
+ width*=factor;height*=factor
+ const w=baseW*v.z*factor,h=baseH*v.z*factor
  // Keep at least a fifth of the smaller dimension visible on each axis.
  const limit=(offset,a,b)=>Math.sign(offset)*Math.min(Math.abs(offset),(a+b)/2-.2*Math.min(a,b))
- const dx=limit(v.x,w,width),dy=limit(v.y,h,height)
+ let dx=limit(v.x,w,width),dy=limit(v.y,h,height)
  if(n===index){box={cx,cy};v.x=dx;v.y=dy}
  ctx.save()
  ctx.beginPath();ctx.rect(left,top,width,height);ctx.clip()
  ctx.imageSmoothingQuality='high'
- ctx.drawImage(pic,...source(),cx+dx-w/2,cy+dy-h/2,w,h)
+ const px=cx+dx,py=cy+dy
+ ctx.save()
+ ctx.translate(px,py);ctx.rotate(rotation*Math.PI/2)
+ const rw=rotation%2?h:w,rh=rotation%2?w:h
+ ctx.drawImage(pic,...source(),-rw/2,-rh/2,rw,rh)
+ ctx.restore()
+ texture(ctx,'grain',px-w/2,py-h/2,w,h)
+ if(ctx.canvas===main&&points.size&&$('#snap').checked){
+   ctx.fillStyle='#80cfff'
+   if(dx===0)ctx.fillRect(cx-2,top,4,height)
+   if(dy===0)ctx.fillRect(left,cy-2,width,4)
+ }
  ctx.restore()
 }
 function repaint(){
@@ -138,8 +235,10 @@ function gesture(){
  const [a,b=a]=points.values()
  return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))}
 }
+let dragX=0,dragY=0
 main.onpointerdown=e=>{
  if(!box||e.button!==0||points.size>=2)return
+ dragX=views[index].x;dragY=views[index].y
  main.setPointerCapture(e.pointerId);points.set(e.pointerId,point(e))
 }
 main.onpointermove=e=>{
@@ -147,18 +246,21 @@ main.onpointermove=e=>{
  const before=gesture(),v=views[index]
  points.set(e.pointerId,point(e))
  const after=gesture(),z=clamp(v.z*after.d/before.d,.1,4)
- v.x=after.x-box.cx+(box.cx+v.x-before.x)*z/v.z
- v.y=after.y-box.cy+(box.cy+v.y-before.y)*z/v.z
+ dragX=after.x-box.cx+(box.cx+dragX-before.x)*z/v.z
+ dragY=after.y-box.cy+(box.cy+dragY-before.y)*z/v.z
+ const radius=$('#snap').checked?7*1800/main.getBoundingClientRect().width:0
+ v.x=Math.abs(dragX)<radius?0:dragX
+ v.y=Math.abs(dragY)<radius?0:dragY
  v.z=z;repaint()
 }
-main.onpointerup=main.onpointercancel=main.onlostpointercapture=e=>points.delete(e.pointerId)
+main.onpointerup=main.onpointercancel=main.onlostpointercapture=e=>{if(points.delete(e.pointerId)){dragX=views[index].x;dragY=views[index].y;repaint()}}
 function branded(ctx,n,w,h,sx,sy,dark,ink,title){
  const border=n===6,strip=n===5
  const name=fields[0].value.trim()
  const pad=border?66:0,fw=1800-pad*2,fh=border?1980:strip?(name?2130:2220):2070
  const k=Math.max(fw/w,fh/h)
  place(ctx,n,pad,pad,fw,fh,w*k,h*k)
- const info=fields[2].value.trim(),camera=fields[1].value.trim()
+ const info=details(),camera=fields[1].value.trim()
  const size=strip?143:border?185:195
  ctx.save()
  ctx.translate(strip?1735-size:900-size/2,(strip?2310:name?(border&&info?2225:2280):border&&info?2180:2235)-size*27/230)
@@ -186,12 +288,61 @@ function branded(ctx,n,w,h,sx,sy,dark,ink,title){
  }
  ctx.restore()
 }
+function printFrame(ctx,n,w,h,dark,ink,title){
+ const film=n===7,u=1800/432
+ const [x,y,pw,ph]=film?[29,17,374,468]:[26,37,380,380]
+ const ratio=Math.max(pw/w,ph/h)*u
+ place(ctx,n,x*u,y*u,pw*u,ph*u,w*ratio,h*ratio)
+ ctx.save()
+ ctx.scale(u,u)
+ const name=fields[0].value.trim().toUpperCase()
+ const model=fields[1].value.trim().replace(/^RICOH\s+/i,'')
+ const info=details().replace(/\s*\|\s*/g,'  ·  ')
+ function line(text,x,y,font,color,width,align='center',spacing=0){
+   ctx.font=font;ctx.fillStyle=color;ctx.textAlign=align
+   ctx.letterSpacing=spacing+'px'
+   ctx.fillText(text,x,y,width)
+ }
+ function logo(x,y,size,color){
+   ctx.save();ctx.translate(x,y);ctx.scale(size/230,size/230)
+   ctx.fillStyle=color;ctx.fill(mark,'evenodd');ctx.restore()
+ }
+ const muted=styleFor(n).ink||(dark?(film?'#ddd4c3':'#c7c0b4'):'#30302d')
+ if(film){
+   ctx.fillStyle=dark?'#e8e1ce':'#282621'
+   for(const left of [8,411])for(let top=23;top<480;top+=29){
+     ctx.beginPath()
+     if(ctx.roundRect)ctx.roundRect(left,top,13,18,2)
+     else ctx.rect(left,top,13,18)
+     ctx.fill()
+   }
+   const amber=dark?'#e7a45f':'#84400c'
+   line('▶  24',29,517,'bold 12px monospace',amber,52,'left')
+   line(name,216,518,'14px Arial',title,250,'center',1.9)
+   logo(351,506,52,amber)
+   line(model,29,551,'10.5px monospace',muted,info?146:374,'left')
+   line(info,403,551,'10.5px monospace',muted,model?218:374,'right')
+ }else{
+   const location=locationText.value.trim()
+   line(name,216,location?457:468,'14px Arial',title,376,'center',3.3)
+   line(location,216,name?481:468,'italic 15px Georgia,serif',muted,370)
+   if(name||location){ctx.fillStyle=muted;ctx.fillRect(201,498,30,.6)}
+   line(info,216,523,'12px Arial',ink,378,'center',.55)
+   ctx.font='11px Arial';ctx.letterSpacing='0px'
+   const start=(432-43-(model?8+Math.min(ctx.measureText(model).width,316):0))/2
+   logo(start,540,43,muted)
+   line(model,start+51,549,'11px Arial',muted,316,'left')
+ }
+ ctx.restore()
+}
 function draw(canvas,n,offsetY=0){
- const ctx=canvas.getContext('2d'),scale=canvas.width/1800,bg=custom.value
+ const ctx=canvas.getContext('2d'),scale=canvas.width/1800,bg=styleFor(n).bg
  ctx.setTransform(scale,0,0,scale,0,-offsetY)
  ctx.fillStyle=bg;ctx.fillRect(0,0,1800,2400)
- const {dark,ink,title}=inks()
- const [sx,sy,w,h]=source(),band=n===3
+ const {dark,ink,title}=inks(n)
+ texture(ctx,'paper',0,0,1800,2400)
+ const [sx,sy,ow,oh]=source(),band=n===3,w=rotation%2?oh:ow,h=rotation%2?ow:oh
+ if(n>=7)return printFrame(ctx,n,w,h,dark,ink,title)
  if(n>=4)return branded(ctx,n,w,h,sx,sy,dark,ink,title)
  const ratio=band?Math.max(1800/w,2080/h):Math.min([1560,1390,1690][n]/w,[1840,1600,1750][n]/h)
  const W=w*ratio,H=h*ratio,x=(1800-W)/2,y=band?(2080-H)/2:([1960,1980,2030][n]-H)/2
@@ -202,21 +353,28 @@ function draw(canvas,n,offsetY=0){
  let top=band?2190:y+H+(n===0?150:168)
  if(n===2)palette.forEach((color,i)=>{ctx.fillStyle=color;ctx.fillRect(x+W-300+i*60,y+H+25,61,60)})
  fields.forEach((field,i)=>{
- if(!field.value.trim())return
+ const content=i===2?details():field.value.trim()
+ if(!content)return
  ctx.fillStyle=i===0?title:ink
  ctx.font=i===0?'bold 60px Arial, sans-serif':'39px Arial, sans-serif'
- ctx.fillText(field.value,anchor,top,band?1610:Math.max(W,800))
+ ctx.fillText(content,anchor,top,band?1610:Math.max(W,800))
  top+=i===0?72:60
  })
 }
 function render(){
  if(!pic.naturalWidth)return
- thumbs.forEach((c,i)=>{draw(c,i);c.parentNode.classList.toggle('on',index===i)})
+ thumbs.forEach((c,i)=>{draw(c,i);c.parentNode.classList.toggle('on',index===i);c.parentNode.setAttribute('aria-pressed',index===i)})
  draw(main,index)
  fields.forEach((f,i)=>f.parentElement.hidden=i!==0&&(index===4||index===6&&i===1))
  $('#textInk').hidden=index===4
- const {ink}=inks()
+ $('#infoTools').hidden=index===4
+ $('#margin').value=views[index].margin
+ $('#margin').nextElementSibling.textContent=views[index].margin+'%'
+ locationText.parentElement.hidden=index!==8
+ custom.value=styleFor(index).bg
+ const {ink,title:titleInk}=inks()
  for(const button of all('.inks button')){
+   if(button.dataset.color==="#e7a45f")button.hidden=index!==7
    const active=button.dataset.color===(button.parentElement.id==="titleInk"?titleInk:ink)
    button.classList.toggle('on',active)
    button.setAttribute('aria-pressed',active)
@@ -236,7 +394,7 @@ async function readShot(file){
  const lens=eq||positive(tags.FocalLength)
  const f=positive(tags.FNumber),t=positive(tags.ExposureTime),iso=positive(tags.ISO)||positive(tags.ISOSpeed)
  const shutter=t&&t<=.5&&Math.abs(1/t-Math.round(1/t))<.01?'1/'+Math.round(1/t):+t.toPrecision(4)
- const details=[lens&&+lens.toFixed(1)+'mm',f&&'f/'+(+f.toFixed(2)),t&&shutter+'s',iso&&'ISO '+iso].filter(Boolean).join('   |   ')
+ const details=[lens&&+lens.toFixed(1)+'mm',f&&'f/'+(+f.toFixed(2)),t&&shutter+'s',iso&&'ISO '+iso].map(v=>v||'')
  return {details,eq}
 }
 file.onchange=async()=>{
@@ -249,7 +407,9 @@ file.onchange=async()=>{
    const [,shot]=await Promise.all([img.decode(),readShot(f)])
    pic=img;demo=false;points.clear();views.forEach((_,i)=>views[i]=initial())
    if(!titleEdited)fields[0].value=f.name.replace(/\.[^.]+$/,'').slice(0,60)
-   fields[2].value=shot.details
+   rotation=0
+   parts.forEach((p,i)=>p.value=shot.details[i]||'')
+   fields[2].value='';$('#film').value=''
 
    $('#pick').lastChild.textContent='Replace'
    sample()
