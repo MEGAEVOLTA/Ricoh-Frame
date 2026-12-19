@@ -37,6 +37,11 @@ input[type=checkbox]{accent-color:var(--blue);width:18px;height:18px;margin:4px 
 #adjust>label{display:grid;grid-template-columns:110px 1fr 40px;align-items:center;gap:6px;height:44px}
 #adjust input[type=range]{width:100%;accent-color:var(--blue);margin:0;height:36px}
 #adjust span{text-align:right;font-variant-numeric:tabular-nums}
+.logoSwitch{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin-bottom:8px;color:white;font-size:14px}
+#showLogo{appearance:none;-webkit-appearance:none;background:#555961;border-radius:22px;width:44px;height:26px;cursor:pointer;padding:3px}
+#showLogo:checked{background:var(--blue)}
+#showLogo:before{content:'';display:block;width:20px;height:20px;background:white;border-radius:50%}
+#showLogo:checked:before{transform:translateX(18px);background:#162235}
 </style>
 <header><div><b>GR<i>.</i></b><span>Frame Studio</span></div><button id="pick"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 19 6-6 3 3 4-5 4 5"/></svg>Upload</button><button id="save" title="JPG · 3:4 · 3600 × 4800"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download</button></header>
 <main><article><canvas id="preview" width="1080" height="1440"></canvas>
@@ -44,7 +49,7 @@ input[type=checkbox]{accent-color:var(--blue);width:18px;height:18px;margin:4px 
 <aside>
 <nav><button class="on"><svg viewBox="0 0 24 24"><path d="M4 2h16v20H4zM8 6h8v10H8z"/></svg>Frames</button><button><svg viewBox="0 0 24 24"><path d="M5 8V5h14v3M12 5v14m-4 0h8"/></svg>Text</button><button><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>Background</button><button><svg viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>Adjust</button></nav>
 <section id="frames"></section>
-<section hidden><label>Photo title<input type="text" maxlength="60" value="Tokyo · Sumida" placeholder="Photo title"></label><div class="inks" id="titleInk"><span>Title Color</span></div><label hidden>Location<input id="locationText" type="text" maxlength="60" placeholder="City, Country"></label><label>Camera<input type="text" maxlength="70" value="RICOH GR IIIx Urban Edition"></label><div id="infoTools"><div id="exif"><div><label><input type="checkbox" checked>Focal length</label><input type="text" maxlength="16" aria-label="Focal length" value="40mm"></div><div><label><input type="checkbox" checked>Aperture</label><input type="text" maxlength="16" aria-label="Aperture" value="f/5.6"></div><div><label><input type="checkbox" checked>Shutter</label><input type="text" maxlength="16" aria-label="Shutter" value="1/250s"></div><div><label><input type="checkbox" checked>ISO</label><input type="text" maxlength="16" aria-label="ISO" value="ISO 400"></div></div><label>Film simulation<input id="film" type="text" list="recipes" maxlength="35" placeholder="Select or type a name"></label><datalist id="recipes"><option>Negative Film</option><option>Positive Film</option><option>Standard</option><option>Vivid</option><option>Bleach Bypass</option><option>Retro</option><option>Monotone</option><option>Hard Monotone</option><option>Hi-Contrast B&W</option></datalist></div><label>Extra text<input type="text" maxlength="60"></label><div class="inks" id="textInk"><span>Text color</span></div><p>Leave a field blank to hide it.</p></section>
+<section hidden><label class="logoSwitch">RICOH Logo<input type="checkbox" role="switch" id="showLogo" checked></label><label>Photo title<input type="text" maxlength="60" value="Tokyo · Sumida" placeholder="Photo title"></label><div class="inks" id="titleInk"><span>Title Color</span></div><label hidden>Location<input id="locationText" type="text" maxlength="60" placeholder="City, Country"></label><label>Camera<input type="text" maxlength="70" value="RICOH GR IIIx Urban Edition"></label><div id="infoTools"><div id="exif"><div><label><input type="checkbox" checked>Focal length</label><input type="text" maxlength="16" aria-label="Focal length" value="40mm"></div><div><label><input type="checkbox" checked>Aperture</label><input type="text" maxlength="16" aria-label="Aperture" value="f/5.6"></div><div><label><input type="checkbox" checked>Shutter</label><input type="text" maxlength="16" aria-label="Shutter" value="1/250s"></div><div><label><input type="checkbox" checked>ISO</label><input type="text" maxlength="16" aria-label="ISO" value="ISO 400"></div></div><label>Film simulation<input id="film" type="text" list="recipes" maxlength="35" placeholder="Select or type a name"></label><datalist id="recipes"><option>Negative Film</option><option>Positive Film</option><option>Standard</option><option>Vivid</option><option>Bleach Bypass</option><option>Retro</option><option>Monotone</option><option>Hard Monotone</option><option>Hi-Contrast B&W</option></datalist></div><label>Extra text<input type="text" maxlength="60"></label><div class="inks" id="textInk"><span>Text color</span></div><p>Leave a field blank to hide it.</p></section>
 <section hidden><div id="colors"></div><label>Custom color　<input type="color" value="#ffffff" id="custom">　<output>#FFFFFF</output></label></section>
 <section hidden id="adjust"><div class="toolrow"><button id="turn"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 7M20 4v7h-7"/></svg>Rotate 90°</button><label><input id="snap" type="checkbox" checked>Snap to center</label></div>
 <label>Frame thickness<input id="margin" type="range" min="0" max="100" value="0"><span>0%</span></label>
@@ -85,6 +90,8 @@ const thumbs=['Classic','Center','Palette','Band','Logo','Signature','Border','F
  $('#frames').append(btn)
  return btn.firstChild
 })
+const logos=thumbs.map((_,n)=>n>=4)
+$('#showLogo').onchange=e=>{logos[index]=e.target.checked;render()}
 function revealFrame(animate=false){
  const strip=$('#frames'),btn=thumbs[index].parentNode
  const offset=btn.getBoundingClientRect().left-strip.getBoundingClientRect().left
@@ -266,25 +273,25 @@ function branded(ctx,n,w,h,sx,sy,dark,ink,title){
  ctx.translate(strip?1735-size:900-size/2,(strip?2310:name?(border&&info?2225:2280):border&&info?2180:2235)-size*27/230)
  ctx.scale(size/230,size/230)
  ctx.fillStyle=dark?'#ff8093':'#cc0025'
- ctx.fill(mark,'evenodd')
+ if(logos[n])ctx.fill(mark,'evenodd')
  ctx.restore()
  ctx.save()
  ctx.textBaseline='middle'
  if(name){
    ctx.fillStyle=title;ctx.textAlign=strip?'left':'center'
    ctx.font='bold 54px Arial'
-   ctx.fillText(name,strip?65:900,strip?2210:border&&info?2140:2185,1650)
+   ctx.fillText(name,strip?65:900,strip?2210:!logos[n]?(border&&info?2180:2235):border&&info?2140:2185,1650)
  }
  ctx.fillStyle=ink
  if(strip&&camera){
-   ctx.globalAlpha=.32;ctx.fillRect(1553,2280,3,60);ctx.globalAlpha=1
+   if(logos[n]){ctx.globalAlpha=.32;ctx.fillRect(1553,2280,3,60);ctx.globalAlpha=1}
    ctx.textAlign='right';ctx.font='bold 37px Arial'
-   ctx.fillText(camera,1515,2310,info?610:1440)
+   ctx.fillText(camera,logos[n]?1515:1735,2310,info?610:1440)
  }
  if(n!==4&&info){
    ctx.textAlign=strip?'left':'center'
    ctx.font=strip?'32px Arial':'41px Arial'
-   ctx.fillText(info,strip?65:900,strip?2310:name?2310:2290,strip&&camera?800:1480)
+   ctx.fillText(info,strip?65:900,strip?2310:!logos[n]?(name?2270:2220):name?2310:2290,strip&&camera?800:1480)
  }
  ctx.restore()
 }
@@ -304,6 +311,7 @@ function printFrame(ctx,n,w,h,dark,ink,title){
    ctx.fillText(text,x,y,width)
  }
  function logo(x,y,size,color){
+   if(!logos[n])return
    ctx.save();ctx.translate(x,y);ctx.scale(size/230,size/230)
    ctx.fillStyle=color;ctx.fill(mark,'evenodd');ctx.restore()
  }
@@ -331,7 +339,7 @@ function printFrame(ctx,n,w,h,dark,ink,title){
    ctx.font='11px Arial';ctx.letterSpacing='0px'
    const start=(432-43-(model?8+Math.min(ctx.measureText(model).width,316):0))/2
    logo(start,540,43,muted)
-   line(model,start+51,549,'11px Arial',muted,316,'left')
+   line(model,logos[n]?start+51:216,549,'11px Arial',muted,316,logos[n]?'left':'center')
  }
  ctx.restore()
 }
@@ -350,7 +358,15 @@ function draw(canvas,n,offsetY=0){
  else place(ctx,n,x,y,W,H,W,H)
  const left=n===0||n===2,anchor=left?Math.min(x,500):900
  ctx.textAlign=left?'left':'center'
- let top=band?2190:y+H+(n===0?150:168)
+ if(logos[n]){
+   ctx.save()
+   ctx.translate(820,2332)
+   ctx.scale(160/230,160/230)
+   ctx.fillStyle=dark?'#ff8093':'#cc0025'
+   ctx.fill(mark,'evenodd')
+   ctx.restore()
+ }
+ let top=band?(logos[n]?2160:2190):y+H+(n===0?150:168)
  if(n===2)palette.forEach((color,i)=>{ctx.fillStyle=color;ctx.fillRect(x+W-300+i*60,y+H+25,61,60)})
  fields.forEach((field,i)=>{
  const content=i===2?details():field.value.trim()
@@ -366,6 +382,7 @@ function render(){
  thumbs.forEach((c,i)=>{draw(c,i);c.parentNode.classList.toggle('on',index===i);c.parentNode.setAttribute('aria-pressed',index===i)})
  draw(main,index)
  fields.forEach((f,i)=>f.parentElement.hidden=i!==0&&(index===4||index===6&&i===1))
+ $('#showLogo').checked=logos[index]
  $('#textInk').hidden=index===4
  $('#infoTools').hidden=index===4
  $('#margin').value=views[index].margin
@@ -379,7 +396,7 @@ function render(){
    button.classList.toggle('on',active)
    button.setAttribute('aria-pressed',active)
  }
- $('section p').textContent=index===4?'Clear the title to show only the RICOH logo.':'Leave a field blank to hide it.'
+ $('section p').textContent=index===4&&logos[index]?'Clear the title to show only the RICOH logo.':'Leave a field blank to hide it.'
  $('output').value=custom.value.toUpperCase()
  all('#colors button').forEach(b=>b.classList.toggle('on',b.title===custom.value))
 }
